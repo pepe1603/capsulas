@@ -1,7 +1,9 @@
 <script setup>
 import { ref, nextTick, onUnmounted } from 'vue'
 import { animate, splitText, stagger } from 'animejs'
+import { Pill } from '@lucide/vue'
 import { capsulas } from '../textos'
+import { iconos } from '../iconos'
 import { transiciones } from '../transiciones'
 import { abrirCapsula, otroAlAzar } from '../logica'
 
@@ -16,7 +18,7 @@ const leer = () => {
   }
 }
 const estado = ref(leer())
-const texto = ref('')
+const capsula = ref(null)
 const toque = ref(0) // clave del mensaje: cada toque estrena elemento
 const mensaje = ref(null)
 let transicion = -1
@@ -33,13 +35,13 @@ async function abrir() {
   estado.value = abrirCapsula(estado.value, hoy, capsulas.length)
   localStorage.setItem(CLAVE, JSON.stringify(estado.value))
   limpiar()
-  texto.value = capsulas[estado.value.abiertas - 1]
+  capsula.value = capsulas[estado.value.abiertas - 1]
   toque.value++
   await nextTick()
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   transicion = otroAlAzar(transicion, transiciones.length)
   // Las letras ocupan su sitio desde el principio: la cápsula no cambia de tamaño.
-  const letras = splitText(mensaje.value.firstElementChild, { words: true, chars: true })
+  const letras = splitText(mensaje.value.querySelector('p'), { words: true, chars: true })
   activas = [
     animate(mensaje.value, { opacity: [0, 1], duration: 900, ...transiciones[transicion] }),
     animate(letras.chars, {
@@ -57,10 +59,17 @@ onUnmounted(limpiar)
 
 <template>
   <article class="hoja overflow-hidden text-center">
-    <h1 class="titulo mb-6">Cápsulas 💊</h1>
+    <h1 class="titulo mb-6 flex items-center justify-center gap-2">
+      Cápsulas <Pill class="size-8 text-red-700" aria-hidden="true" />
+    </h1>
     <div class="flex min-h-48 items-center justify-center perspective-distant" aria-live="polite">
-      <div v-if="texto" :key="toque" ref="mensaje" class="rounded-3xl border-4 border-stone-900 bg-red-200 p-5">
-        <p>{{ texto }}</p>
+      <div v-if="capsula" :key="toque" ref="mensaje" class="rounded-3xl border-4 border-stone-900 bg-red-200 p-5">
+        <component :is="iconos[capsula.icono]" class="mx-auto mb-3 size-10" aria-hidden="true" />
+        <p class="letra">{{ capsula.texto }}</p>
+      </div>
+      <div v-else class="w-full rounded-3xl border-4 border-dashed border-stone-400 p-5 text-stone-500">
+        <Pill class="mx-auto mb-3 size-10 motion-safe:animate-bounce" aria-hidden="true" />
+        <p class="letra">Tu cápsula de hoy te espera.</p>
       </div>
     </div>
     <button class="boton mt-6" @click="abrir">Sacar cápsula</button>

@@ -2,10 +2,16 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { abrirCapsula, otroAlAzar } from './logica.js'
 import { capsulas } from './textos.js'
+import { iconos } from './iconos.js'
 
 test('hay al menos 25 mensajes sin repetir', () => {
-  assert.ok(new Set(capsulas).size >= 25)
-  assert.equal(new Set(capsulas).size, capsulas.length)
+  const textos = new Set(capsulas.map((c) => c.texto))
+  assert.ok(textos.size >= 25)
+  assert.equal(textos.size, capsulas.length)
+})
+
+test('cada mensaje usa un icono que existe', () => {
+  for (const c of capsulas) assert.ok(iconos[c.icono], c.icono)
 })
 
 test('la transición nunca repite la anterior y siempre está en rango', () => {
