@@ -1,20 +1,44 @@
 @import 'tailwindcss';
 
+/* Colores neón: cámbialos aquí. */
+@theme {
+  --color-noche: #0c0718;
+  --color-rosa: #ff6ec7;
+  --color-cian: #6ff3ff;
+  --color-tinta: #fff4fb;
+}
+
 body {
-  @apply min-h-dvh bg-stone-900 font-mono text-stone-900;
+  @apply min-h-dvh bg-noche font-mono text-tinta;
   overflow-x: hidden;
 }
 .hoja {
-  @apply mx-auto w-full max-w-xl rounded-md bg-amber-50 p-5 shadow-2xl sm:p-8;
+  @apply mx-auto w-full max-w-xl rounded-2xl border border-rosa/40 bg-white/5 p-5 sm:p-8;
+  box-shadow: 0 0 40px rgb(255 110 199 / 0.18);
 }
 .titulo {
   @apply font-bold uppercase tracking-wider;
   font-size: clamp(1.5rem, 6vw, 2.25rem);
+  text-shadow:
+    0 0 6px var(--color-rosa),
+    0 0 24px var(--color-rosa);
+}
+.neon {
+  @apply rounded-3xl border-2 border-rosa bg-rosa/10 p-5;
+  box-shadow:
+    0 0 14px rgb(255 110 199 / 0.6),
+    inset 0 0 14px rgb(255 110 199 / 0.25);
 }
 .letra {
   @apply text-2xl leading-relaxed;
   font-family: 'Indie Flower', cursive;
+  text-shadow: 0 0 8px rgb(255 110 199 / 0.55);
+}
+.icono {
+  @apply mx-auto mb-3 size-12 text-cian;
+  filter: drop-shadow(0 0 6px currentColor);
 }
 .boton {
-  @apply min-h-12 cursor-pointer rounded border-2 border-stone-900 px-4 py-2 text-left hover:bg-stone-900 hover:text-amber-50 focus-visible:outline-4 focus-visible:outline-red-700;
+  @apply min-h-12 cursor-pointer rounded-full border-2 border-cian px-6 py-2 text-cian hover:bg-cian hover:text-noche focus-visible:outline-4 focus-visible:outline-rosa;
+  box-shadow: 0 0 12px rgb(111 243 255 / 0.55);
 }

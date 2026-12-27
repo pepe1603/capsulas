@@ -3,7 +3,7 @@ import { ref, nextTick, onUnmounted } from 'vue'
 import { animate, splitText, stagger } from 'animejs'
 import { Pill } from '@lucide/vue'
 import { capsulas } from '../textos'
-import { iconos } from '../iconos'
+import { iconos, colores } from '../iconos'
 import { transiciones } from '../transiciones'
 import { abrirCapsula, otroAlAzar } from '../logica'
 
@@ -60,15 +60,18 @@ onUnmounted(limpiar)
 <template>
   <article class="hoja overflow-hidden text-center">
     <h1 class="titulo mb-6 flex items-center justify-center gap-2">
-      Cápsulas <Pill class="size-8 text-red-700" aria-hidden="true" />
+      Cápsulas <Pill class="size-8 text-cian" aria-hidden="true" />
     </h1>
     <div class="flex min-h-48 items-center justify-center perspective-distant" aria-live="polite">
-      <div v-if="capsula" :key="toque" ref="mensaje" class="rounded-3xl border-4 border-stone-900 bg-red-200 p-5">
-        <component :is="iconos[capsula.icono]" class="mx-auto mb-3 size-10" aria-hidden="true" />
+      <div v-if="capsula" :key="toque" ref="mensaje" class="neon">
+        <component :is="iconos[capsula.icono]" class="icono"
+          :style="{ color: colores[(estado.abiertas - 1) % colores.length] }"
+          aria-hidden="true"
+        />
         <p class="letra">{{ capsula.texto }}</p>
       </div>
-      <div v-else class="w-full rounded-3xl border-4 border-dashed border-stone-400 p-5 text-stone-500">
-        <Pill class="mx-auto mb-3 size-10 motion-safe:animate-bounce" aria-hidden="true" />
+      <div v-else class="neon w-full border-dashed">
+        <Pill class="icono text-rosa motion-safe:animate-bounce" aria-hidden="true" />
         <p class="letra">Tu cápsula de hoy te espera.</p>
       </div>
     </div>

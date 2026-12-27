@@ -11,3 +11,6 @@ export const iconos = {
   Handshake, Headphones, Laugh, Mailbox, Medal, Meh, PenLine, Pizza, Plane, Popcorn, Ruler,
   Scale, ScanSearch, Search, Smile, Sparkles, Sprout, Swords, TrendingUp, TriangleAlert,
 }
+
+// Colores neón de los iconos: van rotando con cada cápsula.
+export const colores = ['#6ff3ff', '#ff6ec7', '#ffe66d', '#8cff98', '#c59bff', '#ff9e64']
