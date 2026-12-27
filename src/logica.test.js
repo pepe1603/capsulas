@@ -1,6 +1,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { abrirCapsula } from './logica.js'
+import { abrirCapsula, otroAlAzar } from './logica.js'
+import { capsulas } from './textos.js'
+
+test('hay al menos 25 mensajes sin repetir', () => {
+  assert.ok(new Set(capsulas).size >= 25)
+  assert.equal(new Set(capsulas).size, capsulas.length)
+})
+
+test('la transición nunca repite la anterior y siempre está en rango', () => {
+  for (let anterior = -1; anterior < 10; anterior++)
+    for (const r of [0, 0.5, 0.999]) {
+      const i = otroAlAzar(anterior, 10, () => r)
+      assert.ok(i >= 0 && i < 10 && i !== anterior)
+    }
+})
 
 test('una cápsula por día, sin pasarse del total', () => {
   const uno = abrirCapsula(null, '2026-01-01', 2)
